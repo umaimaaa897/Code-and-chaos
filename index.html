@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AETHER — Spatial Parallax & 3D Tilt Grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="custom-cursor"></div>
+  <div class="custom-cursor-dot"></div>
+  <!-- Background Glows -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">AETHER</div>
+      <nav>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#grid-section" class="nav-link">Exhibition</a>
+        <a href="#math-section" class="nav-link">The Physics</a>
+      </nav>
+      <div class="status-badge">
+        <span class="pulse-dot"></span>
+        Interactive Lab
+      </div>
+    </div>
+  </header>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+      <div class="hero-content">
+        <div class="tagline">Spatial Dimensions & Motion</div>
+        <h1>THE PARALLAX<br><span class="gradient-text">TILT GRID</span></h1>
+        <p class="hero-desc">
+          An exploration of asymmetric motion and scroll-linked depth. By decoupling column speeds and linking 3D perspective to viewport space, flat layouts evolve into living architectural landscapes.
+        </p>
+        <div class="scroll-prompt">
+          <span>Scroll to explore</span>
+          <div class="scroll-arrow">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 5V19M12 19L19 12M12 19L5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Lab / Settings Panel -->
+    <section class="controls-section">
+      <div class="control-panel glass">
+        <div class="panel-header">
+          <h3>ANIMATION ENGINE CONTROL</h3>
+          <span class="panel-subtitle">Fine-tune the mathematical parameters in real-time</span>
+        </div>
+        <div class="panel-body">
+          <!-- Speed Controls -->
+          <div class="control-group">
+            <label>Column Speeds</label>
+            <div class="sliders">
+              <div class="slider-item">
+                <span class="slider-label">Left Column (Parallax)</span>
+                <input type="range" id="speed-left" min="0.5" max="2.0" step="0.1" value="1.2">
+                <span class="value-display" id="val-left">1.2x</span>
+              </div>
+              <div class="slider-item">
+                <span class="slider-label">Center Column (Reference)</span>
+                <input type="range" id="speed-center" min="0.5" max="2.0" step="0.1" value="1.0" disabled>
+                <span class="value-display">1.0x</span>
+              </div>
+              <div class="slider-item">
+                <span class="slider-label">Right Column (Parallax)</span>
+                <input type="range" id="speed-right" min="0.5" max="2.0" step="0.1" value="1.4">
+                <span class="value-display" id="val-right">1.4x</span>
+              </div>
+            </div>
+          </div>
+          <!-- Tilt Controls -->
+          <div class="control-group">
+            <label>3D Tilt Settings</label>
+            <div class="sliders">
+              <div class="slider-item">
+                <span class="slider-label">Max Scroll Tilt (deg)</span>
+                <input type="range" id="tilt-max" min="0" max="30" step="1" value="15">
+                <span class="value-display" id="val-tilt">15°</span>
+              </div>
+              <div class="slider-item flex-row">
+                <span class="slider-label">Mouse Interactive Tilt</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="mouse-tilt-toggle" checked>
+                  <span class="slider-round"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Grid Section -->
+    <section class="grid-section" id="grid-section">
+      <div class="grid-container">
+        
+        <!-- Left Column (Speed: 1.2x) -->
+        <div class="grid-col col-left" data-speed="1.2">
+          
+          <div class="grid-item">
+            <div class="card-wrapper">
+              <div class="card-inner">
+                <img src="assets/brutalist_fog.png" alt="Ethereal Brutalism">
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                  <span class="card-number">AETHER // 01</span>
+                  <h3>Ethereal Brutalism</h3>
+                  <p>Monolithic concrete meets glowing atmospheric teal fog.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="grid-item">
+            <div class="card-wrapper">
+              <div class="card-inner">
+                <img src="assets/crystal_macro.png" alt="Obsidian Core">
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                  <span class="card-number">AETHER // 02</span>
+                  <h3>Obsidian Core</h3>
+                  <p>Macro details of iridescent quartz and reflective glass crystals.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="grid-item">
+            <div class="card-wrapper">
+              <div class="card-inner">
+                <img src="assets/neon_cavern.png" alt="Biolum Subterra">
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                  <span class="card-number">AETHER // 03</span>
+                  <h3>Biolum Subterra</h3>
+                  <p>Waterfalls cascading down glowing purple and neon-green subterranean caverns.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Center Column (Speed: 1.0x) -->
+        <div class="grid-col col-center" data-speed="1.0">
+          
+          <div class="grid-item">
+            <div class="card-wrapper">
+              <div class="card-inner">
+                <img src="assets/glass_sunset.png" alt="Refracted Twilight">
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                  <span class="card-number">AETHER // 04</span>
+                  <h3>Refracted Twilight</h3>
+                  <p>Minimalist glass skyscrapers echoing a cybernetic sunset gradient.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="grid-item">
+            <div class="card-wrapper">
+              <div class="card-inner">
+                <img src="assets/dune_pavilion.png" alt="Solitude Dome">
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                  <span class="card-number">AETHER // 05</span>
+                  <h3>Solitude Dome</h3>
+                  <p>Futuristic curved white pavilions rising above dry orange sand under nebula skies.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="grid-item">
+            <div class="card-wrapper">
+              <div class="card-inner">
+                <img src="assets/biolum_forest.png" alt="Alien Florae">
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                  <span class="card-number">AETHER // 06</span>
+                  <h3>Alien Florae</h3>
+                  <p>Luminous violet mushrooms and damp alien moss structures.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Right Column (Speed: 1.4x) -->
+        <div class="grid-col col-right" data-speed="1.4">
+          
+          <div class="grid-item">
+            <div class="card-wrapper">
+              <div class="card-inner">
+                <img src="assets/crystal_macro.png" alt="Iridescent Void">
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                  <span class="card-number">AETHER // 07</span>
+                  <h3>Iridescent Void</h3>
+                  <p>Spectral color bands refracting through pure mineral prisms.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="grid-item">
+            <div class="card-wrapper">
+              <div class="card-inner">
+                <img src="assets/brutalist_fog.png" alt="Monolith Rise">
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                  <span class="card-number">AETHER // 08</span>
+                  <h3>Monolith Rise</h3>
+                  <p>Concrete structures emerging from atmospheric twilight depths.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="grid-item">
+            <div class="card-wrapper">
+              <div class="card-inner">
+                <img src="assets/glass_sunset.png" alt="Shattered Horizons">
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                  <span class="card-number">AETHER // 09</span>
+                  <h3>Shattered Horizons</h3>
+                  <p>High-contrast reflections capturing sunset rays on architectural facades.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Explanation / Math Section -->
+    <section class="math-section" id="math-section">
+      <div class="section-container">
+        <h2>THE MECHANICS OF DEPTH</h2>
+        <div class="cards-grid">
+          
+          <div class="math-card glass">
+            <div class="card-icon">⚡</div>
+            <h3>Asymmetric Parallax</h3>
+            <p>
+              Each grid column is translated dynamically at an independent speed multiplier relative to the global scroll position:
+            </p>
+            <div class="math-formula">
+              y_{offset} = scrollY \times (1.0 - SpeedFactor)
+            </div>
+            <p class="math-explanation">
+              By translating columns relative to their original position, we simulate layers of depth. The left column (1.2x) moves slightly faster, and the right column (1.4x) shifts rapidly, creating parallax depth between identical horizontal bands.
+            </p>
+          </div>
+          <div class="math-card glass">
+            <div class="card-icon">📐</div>
+            <h3>Scroll-Linked 3D Tilt</h3>
+            <p>
+              Images rotate relative to their vertical position inside the viewport.
+            </p>
+            <div class="math-formula">
+              Progress = \frac{ItemCenterY - ViewportCenterY}{ViewportHeight / 2}
+            </div>
+            <div class="math-formula">
+              RotateX = -Progress \times MaxTilt
+            </div>
+            <p class="math-explanation">
+              When an item enters from the bottom, $Progress \to 1$, inducing a negative tilt (leaning forward). At the viewport center, $Progress \to 0$, making it flat. As it leaves at the top, $Progress \to -1$, creating a positive tilt (leaning back).
+            </p>
+          </div>
+          <div class="math-card glass">
+            <div class="card-icon">🌌</div>
+            <h3>Subtle Inertia (Lerping)</h3>
+            <p>
+              Rather than binding calculations directly to scroll events, we feed values through a linear interpolation loop:
+            </p>
+            <div class="math-formula">
+              Y_{current} = Y_{current} + (Y_{target} - Y_{current}) \times Easing
+            </div>
+            <p class="math-explanation">
+              Using `requestAnimationFrame`, scroll animations continue smoothly after physical scroll input stops, creating a silky kinetic easing effect.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-container">
+      <p>&copy; 2026 AETHER Spatial Motion Lab. Made with passion & precision.</p>
+      <div class="tech-stack">
+        <span>Vanilla HTML5</span>
+        <span>Vanilla CSS3</span>
+        <span>Modern ES6 Javascript</span>
+      </div>
+    </div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>
+/* CSS Reset & Variables */
+:root {
+  --bg-primary: #070709;
+  --bg-secondary: #111115;
+  --accent-cyan: #00f0ff;
+  --accent-purple: #9d00ff;
+  --text-primary: #f5f5f7;
+  --text-secondary: #8e8e93;
+  --text-tertiary: #48484a;
+  --glass-bg: rgba(18, 18, 24, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-glow: rgba(0, 240, 255, 0.15);
+  
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-mono: 'Space Grotesk', sans-serif;
+  
+  --cursor-size: 20px;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: #2c2c35;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3e3e4a;
+}
+body {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+/* Custom Cursor */
+.custom-cursor {
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+}
+.custom-cursor-dot {
+  width: 4px;
+  height: 4px;
+  background-color: var(--accent-cyan);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 10000;
+  box-shadow: 0 0 8px var(--accent-cyan);
+}
+.custom-cursor.hovered {
+  width: 50px;
+  height: 50px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+/* Background Ambient Glows */
+.bg-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(150px);
+  pointer-events: none;
+  opacity: 0.15;
+  z-index: -1;
+}
+.bg-glow-1 {
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, var(--accent-purple) 0%, transparent 70%);
+  top: -10vw;
+  right: -10vw;
+}
+.bg-glow-2 {
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, var(--accent-cyan) 0%, transparent 70%);
+  bottom: -10vw;
+  left: -20vw;
+}
+/* Navigation Header */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 1.5rem 2rem;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--glass-border);
+  background: rgba(7, 7, 9, 0.6);
+}
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  position: relative;
+}
+nav {
+  display: flex;
+  gap: 2.5rem;
+}
+.nav-link {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  transition: color 0.3s;
+}
+.nav-link:hover {
+  color: var(--accent-cyan);
+}
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-cyan);
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+/* Glassmorphism utility */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+/* Hero Section */
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rem 2rem 4rem 2rem;
+  position: relative;
+  text-align: center;
+}
+.hero-content {
+  max-width: 800px;
+}
+.tagline {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+}
+.gradient-text {
+  background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-desc {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 3.5rem;
+  font-weight: 300;
+}
+.scroll-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+.scroll-arrow {
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+/* Controls / Settings Section */
+.controls-section {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  margin-bottom: 4rem;
+}
+.control-panel {
+  width: 100%;
+  max-width: 900px;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+.panel-header {
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding-bottom: 1.2rem;
+  margin-bottom: 2rem;
+}
+.panel-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+}
+.panel-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+}
+.panel-body {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem;
+}
+@media (max-width: 768px) {
+  .panel-body {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.control-group label {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+.sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.slider-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.slider-item.flex-row {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+.slider-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.value-display {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-cyan);
+  align-self: flex-end;
+}
+/* Custom Range Input */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #22222a;
+  border-radius: 2px;
+  outline: none;
+  margin: 8px 0;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+  box-shadow: 0 0 10px rgba(255,255,255,0.4);
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: var(--accent-cyan);
+  transform: scale(1.2);
+  box-shadow: 0 0 12px var(--accent-cyan);
+}
+/* Custom Toggle Switch */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 22px;
+}
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider-round {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #22222a;
+  transition: .3s;
+  border-radius: 22px;
+  border: 1px solid var(--glass-border);
+}
+.slider-round:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--text-primary);
+  transition: .3s;
+  border-radius: 50%;
+}
+.toggle-switch input:checked + .slider-round {
+  background-color: rgba(0, 240, 255, 0.15);
+  border-color: var(--accent-cyan);
+}
+.toggle-switch input:checked + .slider-round:before {
+  transform: translateX(22px);
+  background-color: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+}
+/* Grid Section (Main Attraction) */
+.grid-section {
+  position: relative;
+  width: 100%;
+  padding: 6rem 2rem 12rem 2rem;
+  overflow: visible; /* Required so offset columns don't clip unless desired, but we want overlap */
+}
+.grid-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3.5rem;
+  perspective: 1200px; /* Crucial for 3D tilts */
+  transform-style: preserve-3d;
+}
+@media (max-width: 992px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .grid-col {
+    transform: none !important; /* Disable asymmetric scrolling on mobile */
+  }
+}
+.grid-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+/* Column vertical offsets to avoid static baseline alignment */
+.col-left {
+  padding-top: 100px;
+}
+.col-center {
+  padding-top: 0px;
+}
+.col-right {
+  padding-top: 200px;
+}
+@media (max-width: 992px) {
+  .col-left, .col-center, .col-right {
+    padding-top: 0;
+  }
+}
+/* Grid Item Styles */
+.grid-item {
+  width: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+.card-wrapper {
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.card-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+.card-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02); /* Slight scale to hide image boundary */
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+.grid-item:hover .card-inner img {
+  transform: scale(1.08);
+}
+.card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(7, 7, 9, 0.95) 0%,
+    rgba(7, 7, 9, 0.4) 45%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  opacity: 0.85;
+  transition: opacity 0.4s;
+  z-index: 1;
+}
+.grid-item:hover .card-overlay {
+  opacity: 0.95;
+}
+.card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2rem;
+  z-index: 2;
+  transform: translateZ(40px); /* Pushes text forward in 3D space */
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card-number {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-cyan);
+  letter-spacing: 0.15em;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.card-content h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.02em;
+}
+.card-content p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  font-weight: 300;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s, transform 0.4s;
+}
+.grid-item:hover .card-content p {
+  opacity: 1;
+  transform: translateY(0);
+}
+.grid-item:hover .card-content {
+  transform: translateZ(60px);
+}
+/* Explanation / Math Section */
+.math-section {
+  padding: 8rem 2rem;
+  background-color: var(--bg-secondary);
+  position: relative;
+  border-top: 1px solid var(--glass-border);
+  z-index: 5;
+}
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.math-section h2 {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 4rem;
+  letter-spacing: 0.05em;
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+.math-card {
+  padding: 2.5rem;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+.card-icon {
+  font-size: 2rem;
+  color: var(--accent-cyan);
+}
+.math-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+}
+.math-card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  font-weight: 300;
+}
+.math-formula {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 1rem;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--accent-cyan);
+  text-align: center;
+  margin: 0.5rem 0;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+}
+.math-explanation {
+  font-size: 0.85rem !important;
+  color: #72727a !important;
+  border-left: 2px solid var(--accent-purple);
+  padding-left: 0.75rem;
+}
+/* Footer Section */
+footer {
+  padding: 4rem 2rem;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--glass-border);
+  z-index: 5;
+  position: relative;
+}
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+.tech-stack {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+.tech-stack span {
+  padding: 0.3rem 0.8rem;
+  background: rgba(255,255,255,0.03);
+  border-radius: 4px;
+  border: 1px solid var(--glass-border);
+}
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
